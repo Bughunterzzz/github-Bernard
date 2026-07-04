@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Thirty-Six Cafe - Reservasi Meja</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header & Navigasi -->
+    <header class="header">
+    <div class="container">
+        <div class="nav-wrapper">
+            <a href="index.html" class="logo">The Thirty-Six Cafe</a>
+
+            <input type="checkbox" id="cek-menu" hidden>
+            <label for="cek-menu" class="menu-toggle">☰</label>
+
+            <!-- Kontrol HP: HANYA tombol mode gelap di sini -->
+            <div class="mobile-nav-controls">
+                <button class="tombol-mode">🌙</button>
+            </div>
+
+            <nav class="navbar">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="reservasi.html" class="active">Reservations</a>
+                <a href="tentang.html">About Us</a>
+
+                <div class="menu-findus">
+                    <button class="findus-tombol">Find Us</button>
+                    <div class="daftar-lokasi-hp">
+                        <a href="https://maps.app.goo.gl/ZSgKL23XwVjCzrC3A?g_st=aw" target="_blank" rel="noopener noreferrer">📍 The Thirty‑Six Multatuli</a>
+                        <a href="https://maps.app.goo.gl/LqrdeQKA98tYdHP7A?g_st=ac" target="_blank" rel="noopener noreferrer">📍 The Thirty‑Six Center Point</a>
+                        <a href="https://maps.app.goo.gl/LqrdeQKA98tYdHP7A" target="_blank" rel="noopener noreferrer">📍 The Thirty‑Six Cemara Asri</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="nav-lokasi">
+                <button id="tombolMode" class="tombol-mode">🌙</button>
+                <button class="nav-btn findus-btn">Find Us</button>
+                <div class="daftar-lokasi">
+                    <a href="https://maps.app.goo.gl/ZSgKL23XwVjCzrC3A?g_st=aw" target="_blank" rel="noopener noreferrer">📍 The Thirty‑Six Multatuli</a>
+                    <a href="https://maps.app.goo.gl/LqrdeQKA98tYdHP7A?g_st=ac" target="_blank" rel="noopener noreferrer">📍 The Thirty‑Six Center Point</a>
+                    <a href="https://maps.app.goo.gl/LqrdeQKA98tYdHP7A" target="_blank" rel="noopener noreferrer">📍 The Thirty‑Six Cemara Asri</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    </header>
+
+    <main>
+        <!-- HEADER ATAS -->
+        <section class="page-header">
+            <div class="container header-layout">
+                <div class="header-info">
+                    <h1 class="main-title">Reserve Your Table</h1>
+                    <p class="desc">Easily book your table online. Pick your date, time, and let us prepare everything for you</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- KONTEN UTAMA: FORM & TABEL SEJAJAR -->
+        <section class="main-content">
+            <div class="container content-grid">
+                <!-- FORM NEW BOOKING-->
+                <div class="card new-booking">
+                    <h2>New Booking</h2>
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label>GUEST NAME</label>
+                            <input type="text" placeholder="e.g. diana" id="guestName" required minlength="3">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>DATE</label>
+                                <input type="date" id="bookingDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>TIME</label>
+                                <input type="time" id="bookingTime" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>PERSON.</label>
+                            <div class="counter">
+                                <button type="button" class="btn-minus">-</button>
+                                <input type="text" value="1" id="tableNo" readonly min="1">
+                                <button type="button" class="btn-plus">+</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-confirm">Confirm Reservation</button>
+                        <p class="note">Confirmation sent via email & SMS</p>
+                    </form>
+                </div>
+
+                <!-- DAFTAR HARIAN: TEMPAT TAMPIL DATA -->
+                <div class="card daily-registry">
+                    <div class="registry-header">
+                        <h2>Booking Records</h2>
+                        <div class="tabs">
+                            <button class="tab-btn active" data-filter="all">ALL <span id="countAll">(0)</span></button>
+                            <button class="tab-btn" data-filter="confirmed">CONFIRMED <span id="countConfirmed">(0)</span></button>
+                            <button class="tab-btn" data-filter="waitlist">WAITLIST <span id="countWaitlist">(0)</span></button>
+                            <button class="tab-btn" data-filter="cancelled">CANCELLED <span id="countCancelled">(0)</span></button>
+                            <button class="tab-btn" data-filter="completed">COMPLETED <span id="countCompleted">(0)</span></button>
+                        </div>
+                        <button class="filter-icon"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+
+                    <div class="registry-table-wrapper">
+                    <div id="registryList">
+                        <div class="empty-state">Belum ada reservasi yang dimasukkan</div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN BAWAH: GAMBAR & INFO -->
+        <section class="bottom-section">
+            <div class="container content-grid">
+                <div class="image-card">
+                    <img src="gbr/cafeee.jpeg" alt="Suasana nyaman di The Thirty-Six Cafe">
+                </div>
+                <div class="info-card">
+                    <h2>Comfortable Dining Experience</h2>
+                    <p>We provide a comfortable, clean space with a warm atmosphere for every visit of yours — perfect for casual gatherings, quick meetings, or quiet moments enjoying our coffee and dishes.</p>
+                    <div class="info-buttons">
+                        <a href="tentang.html" class="btn-about">About Us</a>
+                        <a href="menu.html" class="btn-view-menu">View Menu</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container grid-footer">
+            <div class="footer-about">
+                <h3>The Thirty-Six Cafe</h3>
+                <p>Crafting elevated cafe experiences through artisanal roasting, mindful hospitality, and timeless architecture.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/thethirtysix?igsh=OXprbnNtYWUybjdk" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/ThirtySixCafe" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="mailto:thethirtysix.i@gmail.com"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>DISCOVER</h4>
+                <a href="https://www.google.com/maps/place//data=!4m3!3m2!1s0x303130367eed4897:0xfbdb00c0cb2475d2!12e1?source=g.page.m._&laa=merchant-review-solicitation" target="_blank">Locations</a>
+                <a href="tentang.html">Sustainability</a>
+                <a href="tentang.html">Careers</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>SUPPORT</h4>
+                <a href="tel:+62614530970">Contact Us</a>
+                <a href="#">FAQ</a>
+                <a href="#">Privacy</a>
+            </div>
+
+            <div class="footer-subscribe">
+                <h4>KELOMPOK:</h4>
+                <p>Viriani Angel (241121724) <br> Valencia (241120734) <br> Crish Jericho (241120673) <br> Bernardo (241121380)</p>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>©2013 THE THIRTY-SIX CAFE. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <!-- NOTIFIKASI -->
+    <div id="notification" class="notification">
+        <div class="notification-box">
+            <i class="fas fa-check-circle"></i>
+            <h3>Reservasi Berhasil!</h3>
+            <p>Data telah ditambahkan ke daftar.</p>
+        </div>
+    </div>
+
+    <!--Panggil File Js-->
+    <script src="script.js"></script>
+</body>
+</html>

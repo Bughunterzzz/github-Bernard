@@ -1,0 +1,1915 @@
+/* ================
+   LAYAR PEMBUKA 
+   ================ */
+.splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.splash-text {
+    font-size: clamp(1.8rem, 6vw, 3rem);
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: 2px;
+    text-align: center;
+    line-height: 1.4;
+    margin-bottom: 0.7rem;
+    white-space: nowrap;
+    display: inline-block;
+}
+
+.splash-line-wrap {
+    position: relative;
+    height: 3px;
+    background-color: #2b2b2b; 
+    border-radius: 2px;
+    overflow: hidden;
+    width: fit-content;
+}
+
+.splash-line-run {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background-color: #FFFFFF; 
+    transform: scaleX(0); 
+    transform-origin: left; 
+    animation: lineBerjalan 2.2s ease forwards;
+}
+
+@keyframes lineBerjalan {
+    to { transform: scaleX(1); }
+}
+
+.splash-screen.fade-out {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    pointer-events: none;
+}
+
+.page-content {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+.page-content.show {
+    opacity: 1;
+}
+
+/* ================
+   PENGATURAN DASAR
+   ================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+html {
+    overflow-x: hidden;
+}
+
+body {
+    background-color: #FFF9EC;
+    color: #2C2C2C;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ================
+   HEADER & NAVIGASI
+   ================ */
+.header {
+    background-color: #FFFFFF;
+    box-shadow: 0 4px 15px rgba(90, 62, 43, 0.1);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+}
+
+.nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: relative;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #5A3E2B;
+    letter-spacing: 0.5px;
+}
+
+.menu-toggle {
+    position: relative;
+    z-index: 105;
+    pointer-events: auto;
+    cursor: pointer;
+    user-select: none;
+}
+
+.navbar {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.navbar a {
+    padding: 8px 16px;
+    font-weight: 500;
+    color: #6D5544;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    background-color: #E8D5B9;
+    color: #5A3E2B;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-actions .tombol-mode {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background-color: #E8D5B9;
+    color: #8B5E3C;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.icon-btn:hover {
+    background-color: #B07D58;
+    color: #FFFFFF;
+}
+
+.mobile-nav-controls {
+    display: none; 
+    align-items: center;
+    gap: 0.8rem;
+    position: relative;
+    z-index: 104;
+}
+
+.tombol-mode {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    background: #f0e6d6;
+    color: #4a3826;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+.tombol-mode:hover {
+    background: #e6d4bc;
+}
+
+/* ================
+   TOMBOL UMUM
+   ================ */
+.btn {
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 15px;
+    display: inline-block;
+}
+
+.primary-btn {
+    background-color: #5A3E2B;
+    color: #FFFFFF;
+}
+
+.primary-btn:hover {
+    background-color: #8B5E3C;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(92, 61, 46, 0.2);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    color: #5A3E2B;
+    border: 2px solid #B07D58;
+}
+
+.secondary-btn:hover {
+    background-color: #B07D58;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+/* ================
+   HERO SECTION
+   ================ */
+.hero-section {
+    padding: 60px 0;
+    background-color: #F3E9D2;
+    overflow: hidden;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.est-tag {
+    font-size: 14px;
+    color: #B07D58;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 12px;
+    background-color: #E8D5B9;
+    padding: 4px 12px;
+    border-radius: 20px;
+    opacity: 0;
+    transform: translateX(-15px);
+    animation: masukKiri 0.6s ease forwards;
+    animation-delay: 0.25s;
+}
+
+.hero-text h1 {
+    font-size: 42px;
+    color: #5A3E2B;
+    margin-bottom: 18px;
+    line-height: 1.2;
+    opacity: 0;
+    transform: translateY(15px);
+    animation: masukBawah 0.65s ease forwards;
+    animation-delay: 0.4s;
+}
+
+.hero-text p {
+    font-size: 17px;
+    color: #6D5544;
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: memudar 0.7s ease forwards;
+    animation-delay: 0.6s;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: masukBawah 0.6s ease forwards;
+    animation-delay: 0.85s;
+}
+
+.hero-image {
+    border-radius: 16px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateX(20px);
+    animation: gambarMasuk 0.7s ease forwards;
+    animation-delay: 0.55s; 
+    transition: all 0.3s ease;
+}
+
+.hero-image:hover {
+    transform: translateY(-20px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+}
+
+@keyframes masukKiri  { to { opacity:1; transform:translateX(0); } }
+@keyframes masukBawah  { to { opacity:1; transform:translateY(0); } }
+@keyframes memudar     { to { opacity:1; } }
+@keyframes gambarMasuk { to { opacity:1; transform: translateX(0); } }
+
+/* ================
+   PROMO SECTION
+   ================ */
+.promo-section-title {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #5A3824;
+    margin: 2.5rem 0 1.2rem;
+    letter-spacing: 1px;
+}
+
+.promo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto auto;
+    gap: 20px;
+    padding: 50px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.promo-main {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    background-color: #FFD2B0;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.promo-side {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+    background-color: #F3E9D2;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.promo-dark {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+    background-color: #5A3E2B;
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.promo-light {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+    background-color: #E8D5B9;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.promo-card {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(90, 62, 43, 0.08);
+    transform: translateY(0);
+}
+
+.promo-card:hover {
+    transform: translateX(20px);
+    box-shadow: 0 4px 15px rgba(90, 62, 43, 0.1);
+    filter: brightness(1.03);
+}
+
+.promo-badge {
+    background-color: #E2A878;
+    color: #5A3E2B;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.promo-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: #5A3E2B;
+}
+
+.promo-dark h3 {
+    color: #FFFFFF;
+}
+
+.promo-card p {
+    font-size: 15px;
+    color: #6D5544;
+    margin-bottom: 18px;
+}
+
+.promo-dark p {
+    color: #FFF9EC;
+}
+
+.promo-btn {
+    background-color: #5A3E2B;
+    color: #FFFFFF;
+    padding: 8px 18px;
+    font-size: 14px;
+    border-radius: 6px;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.promo-btn:hover {
+    background-color: #8B5E3C;
+}
+
+.promo-icon {
+    position: absolute;
+    bottom: -15px;
+    right: -15px;
+    font-size: 80px;
+    color: rgba(255,255,255,0.2);
+    z-index: 1;
+}
+
+#claimBtn {
+    position: relative;
+    z-index: 10;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 9999;
+}
+
+.modal-kotak {
+    background: #ffffff;
+    color: #2C2C2C;
+    width: 420px;
+    max-width: 92%;
+    margin: 80px auto 0;
+    padding: 16px 20px;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+.modal-judul {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    margin-bottom: 8px;
+}
+
+.modal-isi p {
+    margin: 6px 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.promo-icon-sm {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 24px;
+    opacity: 0.8;
+    color: #5A3E2B;
+}
+
+.promo-dark .promo-icon-sm {
+    color: #FFF9EC;
+}
+
+.pastry-img img {
+    border-radius: 10px;
+    margin: 15px auto;
+    max-height: 120px;
+    width: auto;
+    max-width: 100%; 
+    object-fit: contain; 
+    display: block;
+}
+
+.note {
+    font-size: 12px;
+    font-style: italic;
+    color: #8B5E3C;
+    margin-top: 10px;
+    display: inline-block;
+}
+
+/* ================
+   FIND US & LOKASI
+   ================ */
+.menu-findus {
+    display: none;
+}
+
+.nav-lokasi {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.nav-lokasi .findus-btn:hover + .daftar-lokasi,
+.nav-lokasi .daftar-lokasi:hover,
+.menu-findus .findus-tombol:hover + .daftar-lokasi-hp,
+.menu-findus .daftar-lokasi-hp:hover {
+    display: block;
+}
+
+.findus-btn {
+    padding: 10px 22px;
+    background-color: #5a3e2b;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+.findus-btn:hover {
+    background-color: #8B5E3C;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(92, 61, 46, 0.2);
+}
+
+.daftar-lokasi {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: #fff;
+    min-width: 220px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-radius: 6px;
+    margin-top: 6px;
+    z-index: 9999;
+}
+
+.daftar-lokasi a {
+    display: block;
+    padding: 12px 16px;
+    color: #333;
+    text-decoration: none;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #f0e6d6;
+}
+.daftar-lokasi a:last-child { border-bottom: none; }
+.daftar-lokasi a:hover {
+    background-color: #f8f2e9;
+    color: #5a3e2b;
+}
+
+
+/* ================
+   HALAMAN RESERVASI
+   ================ */
+.page-header,
+.main-content,
+.bottom-section {
+    padding: 40px 0;
+}
+
+.main-content .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.new-booking, .daily-registry {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.new-booking h2, .daily-registry h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin: 0 0 16px 0;
+    color: #3A2B24;
+    letter-spacing: 0.3px;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    color: #5A493F;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #C9B8A9;
+    border-radius: 6px;
+    background: #FDF8F3;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+}
+
+.form-group input:invalid {
+    border: 1px solid #e74c3c;
+}
+.form-group input:valid {
+    border: 1px solid #2ecc71;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+.form-row .form-group {
+    flex: 1;
+}
+
+.counter {
+    display: flex;
+    align-items: center;
+    max-width: 140px;
+    border: 1px solid #C9B8A9;
+    border-radius: 6px;
+    background: #FDF8F3;
+}
+.counter button {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.counter input {
+    width: 50px;
+    text-align: center;
+    border: none;
+    background: transparent;
+}
+
+.btn-confirm {
+    width: 100%;
+    padding: 12px;
+    background: #6B4A3A;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.note {
+    font-size: 0.7rem;
+    text-align: center;
+    margin-top: 4px;
+    color: #88776A;
+}
+
+.registry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tabs {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.tab-btn {
+    padding: 6px 12px;
+    border: 1px solid #B99A7A;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #5A3E2B;
+    font-size: 0.75rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+}
+.tab-btn.active {
+    background: #B99A7A;
+    color: #ffffff;
+    border-color: #B99A7A;
+}
+.tab-btn:hover:not(.active) {
+    background-color: #F3E9D2;
+}
+
+.filter-icon, .filter-btn {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.registry-list {
+    min-height: 200px;
+}
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: #6B4836;
+    font-style: italic;
+    font-size: 0.85rem;
+}
+
+.registry-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0.8rem;
+    background-color:#F6EBD8;
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+}
+.time { font-weight: 500; font-size: 0.85rem; }
+.name { flex: 1; margin-left: 0.8rem; font-size: 0.85rem; }
+.duration { font-size: 0.75rem; background-color:#E8DAC5; padding: 0.2rem 0.5rem; border-radius: 10px; }
+
+.registry-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; 
+    margin: 0.8rem 0;
+    border-radius: 6px;
+}
+.reservation-table {
+    width: 100%;
+    min-width: 550px;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+.reservation-table th:nth-child(1),
+.reservation-table td:nth-child(1) { width: 12%; min-width: 70px; } /* Time */
+.reservation-table th:nth-child(2),
+.reservation-table td:nth-child(2) { width: 15%; min-width: 80px; } /* Date */
+.reservation-table th:nth-child(3),
+.reservation-table td:nth-child(3) { width: 22%; min-width: 110px; } /* Guest Name */
+.reservation-table th:nth-child(4),
+.reservation-table td:nth-child(4) { width: 15%; min-width: 90px; } /* Number of Guest */
+.reservation-table th:nth-child(5),
+.reservation-table td:nth-child(5) { width: 18%; min-width: 100px; } /* Status */
+.reservation-table th:nth-child(6),
+.reservation-table td:nth-child(6) { width: 18%; min-width: 110px; } /* Action */
+
+.registry-table-wrapper::-webkit-scrollbar {
+    height: 6px;
+}
+.registry-table-wrapper::-webkit-scrollbar-track {
+    background: #F3E9D2;
+    border-radius: 3px;
+}
+.registry-table-wrapper::-webkit-scrollbar-thumb {
+    background: #B07D58;
+    border-radius: 3px;
+}
+
+.reservation-table th,
+.reservation-table td {
+    padding: 8px 6px;
+    text-align: left;
+    border-bottom: 1px solid #E8D5B9;
+    font-size: 0.85rem;
+}
+.reservation-table th {
+    background-color: #f8f0e6;
+    font-weight: 600;
+}
+.reservation-table tr:nth-child(even) {
+    background-color: #fdf9f3;
+}
+.status-select {
+    padding: 0.3rem;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+.btn-delete {
+    background: #b84545;
+    color: #fff;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.bottom-section .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+.image-card img {
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.info-card {
+    background: #5A3824;
+    color: #fff;
+    padding: 24px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.info-card h2 {
+    font-size: 1.1rem;
+    margin: 0 0 12px 0;
+    text-transform: uppercase;
+}
+.info-card p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0 0 16px 0;
+    opacity: 0.92;
+}
+.info-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.btn-about, .btn-view-menu {
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+.btn-about {
+    background: #fff;
+    color: #5A3824;
+}
+.btn-view-menu {
+    background: #D4B996;
+    color: #333;
+}
+
+.reservation-section {
+    padding: 4rem 1.2rem;
+    background-color: #FAF4E8;
+}
+
+.reservation-container {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.reservation-title {
+    font-size: 2rem;
+    color:#4B2E20;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.reservation-subtitle {
+    font-size: 1rem;
+    color: #6B4836;
+    margin-bottom: 2rem;
+    max-width: 550px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.reservation-card {
+    background-color: #ffffff;
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(75, 46, 32, 0.08);
+    margin-bottom: 2rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.reservation-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 4px 12px rgba(75, 46, 32, 0.15);
+    background: #e4bc85;
+}
+
+.reservasion-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.reservation-status {
+    font-size: 1.3rem;
+    color:#4B2E20;
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+}
+
+.reservation-desc {
+    font-size: 0.95rem;
+    color:#6B4836;
+    margin-bottom: 1.8rem;
+    line-height: 1.7;
+}
+
+.btn-book {
+    display: inline-block;
+    background-color:#6B4836;
+    color:#ffffff;
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-book:hover {
+    background-color: #4B2E20;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(75, 46, 32, 0.15);
+}
+
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    color: #423224;
+    font-weight: 500;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background-color:#6B4836;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* ================
+   HALAMAN MENU
+   ================ */
+.menu-section {
+    padding: 60px 0;
+    background-color: #FFFFFF;
+}
+
+.menu-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+.menu-heading h1 {
+    font-size: 34px;
+    color: #5A3E2B;
+    margin-bottom: 12px;
+}
+.menu-heading p {
+    font-size: 16px;
+    color: #6D5544;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.menu-tabs {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    margin: 1.5rem 0;
+    flex-wrap: wrap;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.menu-item {
+    background-color: #FFF9EC;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(90, 62, 43, 0.08);
+    transition: all 0.3s ease;
+    border: 1px solid #F3E9D2;
+}
+.menu-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(90, 62, 43, 0.12);
+    border-color: #E8D5B9;
+}
+
+.menu-item-img img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.menu-item:hover .menu-item-img img {
+    transform: scale(1.08);
+}
+
+.menu-item-content {
+    padding: 20px;
+}
+.menu-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.menu-item-header h3 {
+    font-size: 20px;
+    color: #5A3E2B;
+    font-weight: 700;
+}
+.price {
+    font-size: 18px;
+    font-weight: 600;
+    color: #B07D58;
+    background-color: #F3E9D2;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+.menu-item-content p {
+    font-size: 14px;
+    color: #6D5544;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+.tags-menu {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background-color: #E8D5B9;
+    color: #5A3E2B;
+}
+
+/* ================
+   HALAMAN TENTANG KAMI
+   ================ */
+.about-section {
+    padding: 50px 0;
+    background-color: #FFFFFF;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(90, 62, 43, 0.1);
+}
+
+.about-text h2 {
+    font-size: 26px;
+    color: #5A3E2B;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-left: 4px solid #B07D58;
+    padding-left: 12px;
+}
+.about-text p {
+    font-size: 15px;
+    color: #6D5544;
+    line-height: 1.7;
+    margin-bottom: 12px;
+    text-align: justify;
+}
+
+.home-icon {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background-color: #5A3E2B;
+    color: #FFFFFF;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    font-size: 18px;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+    margin-left: auto;
+    display: block;
+}
+.home-icon:hover {
+    background-color: #B07D58;
+    transform: scale(1.1);
+}
+
+/* ================
+   NOTIFIKASI
+   ================ */
+.notification {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    max-width: 360px; 
+    width: fit-content; 
+    background: #ffffff;
+    padding: 1rem 1.4rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    transform: translateX(420px); 
+    transition: transform 0.3s ease;
+    z-index: 9999; 
+}
+.notification.show {
+    transform: translateX(0); 
+}
+.notification-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+}
+.notification-box i {
+    color: #2e7d32;
+    font-size: 1.4rem;
+    margin-top: 0.1rem;
+}
+.notification-box h3 {
+    margin: 0 0 0.3rem 0;
+    font-size: 1rem;
+    color: #333;
+}
+.notification-box p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.4;
+}
+
+
+/* ================
+   FOOTER
+   ================ */
+.footer {
+    background-color: #F3E9D2;
+    color: #FFF9EC;
+    padding: 50px 0 20px;
+}
+
+.grid-footer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-about h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #5C3D2E;
+}
+.footer-about p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    color: #6D5544;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+}
+.social-links a {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #E8D5B9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #5A3E2B;
+    transition: all 0.3s ease;
+}
+.social-links a:hover {
+    background-color: #B07D58;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.footer-links h4,
+.footer-subscribe h4 {
+    font-size: 16px;
+    margin-bottom: 18px;
+    color: #5A3E2B;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.footer-links a {
+    display: block;
+    color: #6D5544;
+    margin-bottom: 10px;
+    font-size: 14px;
+    transition: all 0.3s ease, padding-left 0.3s ease;
+}
+.footer-links a:hover {
+    color: #B07D58;
+    padding-left: 5px;
+}
+
+.footer-subscribe p {
+    font-size: 14px;
+    color: #6D5544;
+    line-height: 1.6;
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #E8D5B9;
+    font-size: 13px;
+    color: #8B5E3C;
+}
+
+
+/* ================
+   RESPONSIF LENGKAP
+   ================ */
+@media (min-width: 992px) {
+  .menu-toggle, #cek-menu { display: none; }
+  .navbar { display: flex !important; position: static; width: auto; background: transparent; box-shadow: none; padding: 0; }
+}
+
+@media (max-width: 991px) {
+    .header {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        background-color: #FFFFFF;
+        z-index: 9999;
+    }
+
+    html, body {
+        overflow-x: hidden;
+    }
+
+    .nav-wrapper {
+        overflow: visible;
+    }
+    .menu-toggle { display: block; order: 3; }
+    .mobile-nav-controls { display: flex; }
+    .header-actions { display: none; }
+    .navbar {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 250px;
+        background-color: #FFFFFF;
+        box-shadow: -2px 4px 8px rgba(0,0,0,0.1);
+        border-radius: 0 0 0 10px;
+        padding: 20px;
+        display: none; 
+        flex-direction: column;
+        gap: 12px;
+        z-index: 100;
+    }
+
+    #cek-menu:checked ~ .navbar { display: flex; }
+    .navbar a { padding: 12px; font-size: 15px; }
+
+    .hero-content,
+    .promo-grid,
+    .main-content .content-grid,
+    .bottom-section .content-grid,
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    .hero-image, .about-image { order: -1; }
+    .promo-main, .promo-side, .promo-dark, .promo-light { grid-column: auto; grid-row: auto; }
+
+    .nav-lokasi { display: none; }
+    .menu-findus {
+        display: block;
+        border-top: 1px solid #e6d4bc;
+        padding-top: 0.8rem;
+        margin-top: 0.8rem;
+    }
+    .findus-tombol {
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: none;
+        color: #5a3e2b;
+        font-size: inherit;
+        padding: 10px 12px;
+        cursor: pointer;
+    }
+
+    .daftar-lokasi-hp {
+        display: none;
+        padding-left: 1rem;
+        background: #f8f2e9;
+        border-radius: 4px;
+        margin: 4px 8px;
+    }
+
+    .menu-findus.buka .daftar-lokasi-hp { display: block; }
+
+    .form-row { flex-direction: column; gap: 12px; }
+}
+
+@media (max-width: 768px) {
+    .logo { font-size: 19px; }
+    .hero-text h1 { font-size: 28px; }
+    .hero-text p { font-size: 15px; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .reservation-title { font-size: 1.6rem; }
+    .reservation-section { padding: 2rem 1rem; }
+    .container { padding: 0 15px; }
+    .card { padding: 1rem; }
+    .form-group input { width: 100%; max-width: 100%; font-size: 1rem; padding: 10px; }
+    .counter { max-width: 140px; }
+    .btn-confirm { padding: 0.8rem; font-size: 1rem; }
+    .registry-header { flex-direction: column; align-items: flex-start; }
+    .tabs { width: 100%; overflow-x: auto; padding-bottom: 0.3rem; }
+    .reservation-table { display: block; overflow-x: auto; }
+    .info-card { padding: 1.2rem; }
+    .notification { left: 1rem; right: 1rem; max-width: unset; }
+    .modal-kotak { margin: 5% auto; padding: 1rem; }
+    .grid-footer { grid-template-columns: 1fr; text-align: center; }
+    .social-links { justify-content: center; }
+}
+
+@media (max-width: 576px) {
+    .container { padding: 0 12px; }
+    .hero-buttons, .info-buttons { flex-direction: column; width: 100%; }
+    .btn { width: 100%; text-align: center; }
+    .promo-card { padding: 18px; }
+    .reservation-card { padding: 1.5rem 1rem; }
+    .reservation-table th, .reservation-table td { padding: 0.6rem 0.4rem; font-size: 0.8rem; }
+}
+
+.sembunyi { display: none; }
+.tampil { display: block; }
+.tampil-flex { display: flex; }
+
+/* ================
+   TAMPILAN HP/TABLET: TULISAN RATA TENGAH
+   ================ */
+@media (max-width: 991px) {
+  /* Semua teks utama rata tengah */
+  .hero-text,
+  .about-text,
+  .menu-heading,
+  .reserve-desc,
+  .section-title,
+  .section-desc,
+  .promo-section-title,
+  .empty-state,
+  .note {
+    text-align: center;
+  }
+
+  /* Paragraf & deskripsi */
+  .hero-text p,
+  .about-text p,
+  .histori p {
+    text-align: center;
+  }
+
+  /* Tombol jadi rata tengah */
+  .hero-buttons,
+  .info-buttons,
+  .menu-tabs,
+  .promo-grid,
+  .registry-header,
+  .form-row {
+    justify-content: center;
+  }
+
+  /* Logo & navigasi di HP tetap rata kiri (biar rapi) */
+  .logo,
+  .navbar a {
+    text-align: left;
+  }
+}
+
+@media (max-width: 576px) {
+  /* Lebih rapi untuk layar HP kecil */
+  .footer-about p,
+  .footer-links a {
+    text-align: center; }
+}
+
+/* ================
+   INPUT DI HP
+   ================ */
+/* ================
+   KUNCI UTAMA: SEMUA ELEMEN HITUNG LEBAR BENAR
+   ================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* ================
+   KHUSUS LAYAR HP & TABLET
+   ================ */
+@media (max-width: 991px) {
+  /* Wadah kartu & form KUNCI LEBAR TIDAK BOLEH BERTAMBAH */
+  .new-booking,
+  .daily-registry,
+  .main-content,
+  .content-grid {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0; /* PENTING: izin mengecil lebih kecil dari isi */
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* WADAH TABEL: DIBUNGKUS KETAT, HANYA DIA YANG BISA DIGESER */
+  .registry-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto; /* Hanya wadah ini yang bisa gulir samping */
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    margin: 12px 0 0 0;
+    min-width: 0;
+  }
+
+  .reservation-table {
+    width: 100%;
+    min-width: 550px; 
+    max-width: unset;
+    table-layout: auto;
+  }
+
+  .form-group input,
+  .counter,
+  .btn-confirm {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .tabs {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 0 -16px;
+    padding: 0 16px 8px;
+  }
+}
+
+@media (max-width: 576px) {
+  .reservation-table {
+    min-width: 480px; 
+  }
+}
+
+/* ================
+   NOTIFIKASI
+   ================ */
+
+.notification {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    top: auto;
+    left: auto;
+    z-index: 999999;
+    max-width: 360px;
+    width: calc(100% - 40px);
+    transform: translateX(120%);
+    transition: transform 0.3s ease;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+@media (max-width: 576px) {
+    .notification {
+        bottom: 60px;
+        right: 15px;
+        left: 15px;
+        max-width: calc(100% - 30px);
+    }
+}
+
+
+/* ================
+   HEADER TETAP DI ATAS SAAT DISCROLL
+   ================ */
+.header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    transition: box-shadow 0.3s ease;
+}
+
+/* ================
+   HEADER TETAP DI ATAS 
+   ================ */
+.header {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 99999;
+    background-color: #FFFFFF;
+    box-shadow: 0 4px 15px rgba(90, 62, 43, 0.1);
+    padding: 15px 0;
+}
+
+
+body {
+    padding-top: 70px; 
+}
+
+@media (max-width: 991px) {
+    .header {
+        position: fixed; 
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+    }
+    body {
+        padding-top: 65px; 
+    }
+}
+
+.header.scrolled {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* =========================
+   MODE GELAP UTAMA
+   ========================= */
+html.gelap body,
+html.gelap .page-content {
+    background-color: #1E1A17;
+    color: #E8D9C8;
+}
+
+/* =========================
+   HEADER DAN NAVBAR
+   ========================= */
+html.gelap .header,
+html.gelap .nav-wrapper,
+html.gelap .navbar {
+    background-color: #171310;
+    color: #E8D9C8;
+}
+
+html.gelap .header {
+    border-bottom: 1px solid #3A322B;
+}
+
+html.gelap .logo,
+html.gelap .navbar a {
+    color: #E8D9C8;
+}
+
+html.gelap .navbar a:hover,
+html.gelap .navbar a.active {
+    background-color: #704F38;
+    color: #FFFFFF;
+}
+
+/* =========================
+   LATAR HALAMAN
+   ========================= */
+html.gelap .hero-section,
+html.gelap .menu-section,
+html.gelap .about-section,
+html.gelap .reservation-section,
+html.gelap .main-content,
+html.gelap .bottom-section,
+html.gelap .page-header {
+    background-color: #1E1A17;
+}
+
+/* =========================
+   JUDUL
+   ========================= */
+html.gelap h1,
+html.gelap h2,
+html.gelap h3,
+html.gelap h4,
+html.gelap .hero-text h1,
+html.gelap .menu-heading h1,
+html.gelap .about-text h2,
+html.gelap .reservation-title,
+html.gelap .reservation-status,
+html.gelap .new-booking h2,
+html.gelap .daily-registry h2 {
+    color: #F3D7B6;
+}
+
+/* =========================
+   TEKS DAN PARAGRAF
+   ========================= */
+html.gelap p,
+html.gelap label,
+html.gelap .hero-text p,
+html.gelap .menu-heading p,
+html.gelap .menu-item-content p,
+html.gelap .about-text p,
+html.gelap .reservation-subtitle,
+html.gelap .reservation-desc,
+html.gelap .feature-item,
+html.gelap .empty-state,
+html.gelap .note {
+    color: #D8C7B5;
+}
+
+/* =========================
+   TAG, HARGA, DAN BADGE
+   ========================= */
+html.gelap .est-tag,
+html.gelap .tag,
+html.gelap .price {
+    background-color: #3A322B;
+    color: #F3D7B6;
+}
+
+/* =========================
+   CARD / KOTAK KONTEN
+   ========================= */
+html.gelap .promo-main,
+html.gelap .promo-side,
+html.gelap .promo-light,
+html.gelap .promo-dark,
+html.gelap .menu-item,
+html.gelap .reservation-card,
+html.gelap .new-booking,
+html.gelap .daily-registry,
+html.gelap .modal-kotak,
+html.gelap .notification {
+    background-color: #28231F;
+    color: #E8D9C8;
+    border-color: #3A322B;
+}
+
+/* =========================
+   PROMO
+   ========================= */
+html.gelap .promo-section-title,
+html.gelap .promo-card h3,
+html.gelap .promo-card h4,
+html.gelap .promo-card p {
+    color: #E8D9C8;
+}
+
+/* =========================
+   FORM INPUT
+   ========================= */
+html.gelap input,
+html.gelap select,
+html.gelap textarea,
+html.gelap .counter {
+    background-color: #28231F;
+    color: #E8D9C8;
+    border-color: #4A4038;
+}
+
+html.gelap input::placeholder,
+html.gelap textarea::placeholder {
+    color: #99887A;
+}
+
+/* =========================
+   TAB FILTER
+   ========================= */
+html.gelap .tab-btn {
+    background-color: transparent;
+    color: #D8C7B5;
+    border-color: #4A4038;
+}
+
+html.gelap .tab-btn.active,
+html.gelap .tab-btn:hover {
+    background-color: #704F38;
+    color: #FFFFFF;
+    border-color: #704F38;
+}
+
+/* =========================
+   TABEL RESERVASI
+   ========================= */
+html.gelap .reservation-table th {
+    background-color: #3A322B;
+    color: #F3D7B6;
+    border-bottom-color: #4A4038;
+}
+
+html.gelap .reservation-table td {
+    background-color: #28231F;
+    color: #D8C7B5;
+    border-bottom-color: #3A322B;
+}
+
+html.gelap .reservation-table tr:nth-child(even) td {
+    background-color: #241F1B;
+}
+
+html.gelap .reservation-table tr:hover td {
+    background-color: #332C26;
+}
+
+html.gelap .status-select {
+    background-color: #1E1A17;
+    color: #E8D9C8;
+    border-color: #4A4038;
+}
+
+/* =========================
+   TOMBOL
+   ========================= */
+html.gelap .btn-confirm,
+html.gelap .btn-book,
+html.gelap .primary-btn,
+html.gelap .promo-btn {
+    background-color: #704F38;
+    color: #FFFFFF;
+}
+
+html.gelap .btn-confirm:hover,
+html.gelap .btn-book:hover,
+html.gelap .primary-btn:hover,
+html.gelap .promo-btn:hover {
+    background-color: #8B5E3C;
+    color: #FFFFFF;
+}
+
+html.gelap .secondary-btn {
+    border-color: #B07D58;
+    color: #F3D7B6;
+}
+
+html.gelap .secondary-btn:hover {
+    background-color: #704F38;
+    color: #FFFFFF;
+}
+
+html.gelap .tombol-mode {
+    background-color: #3A322B;
+    color: #F3D7B6;
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+html.gelap .footer {
+    background-color: #171310;
+    border-top: 1px solid #3A322B;
+}
+
+html.gelap .footer-about h3,
+html.gelap .footer-links h4,
+html.gelap .footer-subscribe h4 {
+    color: #F3D7B6;
+}
+
+html.gelap .footer-about p,
+html.gelap .footer-links a,
+html.gelap .footer-subscribe p,
+html.gelap .copyright p {
+    color: #D8C7B5;
+}
+
+html.gelap .social-links a {
+    background-color: #3A322B;
+    color: #F3D7B6;
+}
+
+html.gelap .social-links a:hover {
+    background-color: #704F38;
+    color: #FFFFFF;
+}
+
+/* =========================
+   DROPDOWN LOKASI / FIND US
+   ========================= */
+html.gelap .daftar-lokasi,
+html.gelap .daftar-lokasi-hp {
+    background-color: #28231F;
+}
+
+html.gelap .daftar-lokasi a,
+html.gelap .daftar-lokasi-hp a {
+    color: #D8C7B5;
+    border-bottom-color: #3A322B;
+}
+
+html.gelap .daftar-lokasi a:hover,
+html.gelap .daftar-lokasi-hp a:hover {
+    background-color: #3A322B;
+    color: #FFFFFF;
+}
+
+/* =========================
+   MODAL DAN NOTIFIKASI
+   ========================= */
+html.gelap .modal {
+    background-color: rgba(0, 0, 0, 0.65);
+}
+
+html.gelap .notification-box h3 {
+    color: #F3D7B6;
+}
+
+html.gelap .notification-box p {
+    color: #D8C7B5;
+}
